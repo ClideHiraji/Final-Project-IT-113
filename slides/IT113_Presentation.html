@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT113 Final Presentation</title>
+<!-- Source for the slide deck. Export to PDF: open in Edge/Chrome, Print, "Save as PDF", margins None, background graphics on. -->
+<style>
+  @page { size: 1456px 819px; margin: 0; }
+  :root {
+    --navy: #0f1a2b; --navy-card: #172740; --navy-line: #2a3a55; --ink-dark: #f3f1ea; --muted-dark: #b8c2d3;
+    --orange: #f2a541; --cream: #f4f4ef; --card: #fbfbf7; --line: #e0e0d8; --ink: #121a2a; --teal: #1f6b5c;
+    --body: #4a5263; --mark-bg: #fde9c4; --mark-ink: #7a4a00; --good: #d8ece9; --bad: #fde9c4;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #555; }
+  body { font-family: "Segoe UI", "Inter", system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1456px; height: 819px; padding: 96px 97px 70px; position: relative; overflow: hidden;
+           page-break-after: always; break-after: page; margin: 0 auto 24px; }
+  @media print { .slide { margin: 0; } html, body { background: none; } }
+  .dark { background: var(--navy); color: var(--ink-dark); }
+  .light { background: var(--cream); color: var(--ink); }
+  .accent { background: var(--orange); color: var(--ink); }
+  .kicker { font-family: "Cascadia Mono", Consolas, monospace; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  .dark .kicker { color: var(--orange); } .light .kicker { color: var(--teal); }
+  h1 { font-size: 92px; line-height: 1.08; font-weight: 700; letter-spacing: -.01em; margin-top: 120px; }
+  h2 { font-size: 54px; line-height: 1.12; font-weight: 700; margin: 28px 0 34px; letter-spacing: -.01em; }
+  .sub { font-size: 32px; margin-top: 26px; color: var(--ink-dark); }
+  .grid { display: grid; gap: 26px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); } .g2 { grid-template-columns: repeat(2, 1fr); }
+  .card { border-radius: 12px; padding: 28px 30px; }
+  .dark .card { background: var(--navy-card); border: 1px solid var(--navy-line); }
+  .light .card { background: var(--card); border: 1px solid var(--line); }
+  .card h3 { font-size: 24px; font-weight: 600; margin-bottom: 10px; }
+  .card p, .card li { font-size: 19px; line-height: 1.45; }
+  .dark .card p, .dark .card li { color: var(--muted-dark); } .light .card p, .light .card li { color: var(--body); }
+  .num { font-family: "Cascadia Mono", Consolas, monospace; font-size: 18px; margin-bottom: 14px; }
+  .dark .num { color: var(--orange); } .light .num { color: var(--teal); }
+  .big { font-size: 40px; font-weight: 700; color: var(--orange); font-family: "Cascadia Mono", Consolas, monospace; margin-bottom: 4px; }
+  .light .big { color: var(--teal); }
+  ul { padding-left: 24px; } li { margin-bottom: 6px; }
+  .mark { background: var(--mark-bg); color: var(--mark-ink); font-family: "Cascadia Mono", Consolas, monospace; padding: 1px 8px; border-radius: 4px; }
+  .dark .mark { background: #3a2f17; color: #f6c46b; }
+  .note { font-size: 17px; color: var(--body); margin-top: 22px; line-height: 1.45; }
+  .dark .note { color: var(--muted-dark); }
+  table { width: 100%; border-collapse: collapse; font-size: 21px; }
+  th { text-align: left; background: #e8eae3; font-weight: 600; padding: 16px 18px; }
+  td { padding: 15px 18px; border-bottom: 1px solid #d6d8d0; color: var(--body); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.win td { color: var(--ink); font-weight: 600; }
+  .flow { display: flex; align-items: stretch; gap: 12px; margin-top: 90px; }
+  .flow .card { flex: 1 1 0; min-width: 0; min-height: 190px; padding: 24px 20px; }
+  .arrow { color: var(--orange); font-size: 30px; align-self: center; }
+  .cm { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 10px; align-items: stretch; width: 620px; }
+  .cm .h { font-weight: 600; font-size: 19px; padding: 6px 4px; align-self: end; }
+  .cm .rl { font-weight: 600; font-size: 19px; align-self: center; }
+  .cm .cell { border-radius: 10px; padding: 22px; font-size: 18px; color: var(--body); min-height: 120px; }
+  .cm .cell b { display: block; font-size: 34px; color: var(--ink); font-family: "Cascadia Mono", Consolas, monospace; margin-bottom: 6px; }
+  .good { background: var(--good); } .bad { background: var(--bad); }
+  .split { display: grid; grid-template-columns: 640px 1fr; gap: 48px; }
+  .foot { position: absolute; left: 97px; bottom: 60px; font-size: 22px; }
+</style>
+</head>
+<body>
+
+<!-- 1 Title -->
+<section class="slide dark">
+  <div class="kicker">IT113 · Information Assurance and Security 2 · Final Project</div>
+  <h1>Detecting phishing emails<br>with machine learning</h1>
+  <div class="sub">An AI-assisted vulnerability assessment and threat analysis system</div>
+  <div style="position:absolute;left:97px;bottom:130px;font-size:22px">
+    King Clide Jagape · Sophia Lhyn Guhiting
+  </div>
+  <div style="position:absolute;left:97px;bottom:80px;font-size:22px;color:var(--muted-dark)">December 16, 2026 · Final project defense</div>
+</section>
+
+<!-- 2 Agenda -->
+<section class="slide light">
+  <div class="kicker">Agenda</div>
+  <h2>What we’ll cover</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">01</div><h3>The problem</h3><p>Why phishing matters and what we set out to build</p></div>
+    <div class="card"><div class="num">02</div><h3>Assessment</h3><p>The dataset and the threats we found in it</p></div>
+    <div class="card"><div class="num">03</div><h3>The model</h3><p>Features, algorithm choice and pipeline</p></div>
+    <div class="card"><div class="num">04</div><h3>Results</h3><p>Metrics, errors, strengths and limits</p></div>
+    <div class="card"><div class="num">05</div><h3>Mitigations</h3><p>What an organization should do about it</p></div>
+    <div class="card"><div class="num">06</div><h3>Ethics and Q&amp;A</h3><p>How we used AI responsibly, then your questions</p></div>
+  </div>
+</section>
+
+<!-- 3 Problem -->
+<section class="slide dark">
+  <div class="kicker">The problem</div>
+  <h2>Phishing is still the easiest way into an organization</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Credential theft</h3><p>Fake login pages trick users into handing over passwords and MFA codes.</p></div>
+    <div class="card"><h3>Malware delivery</h3><p>Attachments and links install ransomware or remote-access tools.</p></div>
+    <div class="card"><h3>Business email compromise</h3><p>Impersonated executives or vendors request payments or data.</p></div>
+  </div>
+  <p class="note" style="font-size:22px;margin-top:34px">In our own data: <b style="color:var(--orange)">71%</b> of real phishing emails ask the reader to verify, log in or reset a password (Nazario corpus, 2015–2022).</p>
+</section>
+
+<!-- 4 Objectives -->
+<section class="slide light">
+  <div class="kicker">Objectives</div>
+  <h2>What we set out to do</h2>
+  <div class="grid g2">
+    <div class="card"><div class="num">01</div><h3>Assess</h3><p>Run a structured, AI-assisted vulnerability assessment of a real email dataset.</p></div>
+    <div class="card"><div class="num">02</div><h3>Identify</h3><p>Find the patterns and indicators that separate phishing from legitimate mail.</p></div>
+    <div class="card"><div class="num">03</div><h3>Detect</h3><p>Build and train a machine learning model that classifies emails as phishing or legitimate.</p></div>
+    <div class="card"><div class="num">04</div><h3>Evaluate and recommend</h3><p>Measure it with security-focused metrics and turn the findings into mitigations.</p></div>
+  </div>
+</section>
+
+<!-- 5 Dataset -->
+<section class="slide light">
+  <div class="kicker">Dataset</div>
+  <h2>CEAS-2008: labeled phishing and legitimate emails</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1.9fr;gap:26px">
+    <div class="grid" style="gap:26px">
+      <div class="card"><div class="big">39,154</div><p>emails in total</p></div>
+      <div class="card"><div class="big">44.2%</div><p>labeled legitimate (17,312)</p></div>
+    </div>
+    <div class="grid" style="gap:26px">
+      <div class="card"><div class="big">55.8%</div><p>labeled malicious (21,842)</p></div>
+      <div class="card"><div class="big">1,563</div><p>real phishing emails for an outside test (Nazario corpus, 2015–2022)</p></div>
+    </div>
+    <div class="card">
+      <h3>Source and structure</h3>
+      <p style="margin-bottom:12px">Source: CEAS-2008 corpus, as curated by Champa et al. (2024)</p>
+      <p style="margin-bottom:12px">Fields: <span class="mark" style="background:#e8eae3;color:var(--ink)">sender, receiver, date, subject, body, urls, label</span></p>
+      <p style="margin-bottom:12px">Cleaning: no duplicate emails found; missing subjects filled; URLs and addresses replaced with tokens; 2 non-email rows dropped from Nazario.</p>
+      <p>Split: 80/20 train/test, stratified by label, random seed 42.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Threat indicators -->
+<section class="slide dark">
+  <div class="kicker">Vulnerability assessment</div>
+  <h2>Threat indicators in the data</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">70.7% of phishing · 6.2×</div><h3>Credential requests</h3><p>Asks to verify, log in or reset a password</p></div>
+    <div class="card"><div class="num">23.5% of phishing · 6.1×</div><h3>Urgency and fear</h3><p>“Urgent”, “immediately”, “expire”, “act now”</p></div>
+    <div class="card"><div class="num">10.4% of phishing · 26×</div><h3>Sender spoofing</h3><p>Display name names a brand the sending domain doesn’t match</p></div>
+    <div class="card"><div class="num">18.3% of phishing · 2.9×</div><h3>Financial bait</h3><p>Bank, transfer, beneficiary, lottery and inheritance lures</p></div>
+    <div class="card"><div class="num">16.4% of phishing · 0.2×</div><h3>Links alone aren’t a signal</h3><p>68% of legitimate CEAS mail has links too; raw-IP links are rare everywhere</p></div>
+    <div class="card"><div class="num">11.1% of phishing · 0.6×</div><h3>Spam and pharma lures</h3><p>Common in CEAS “malicious” mail (33%), rare in real phishing</p></div>
+  </div>
+  <p class="note">% = share of the 1,563 Nazario phishing emails where the indicator fires. × = lift: how many times more often than in CEAS legitimate mail.</p>
+</section>
+
+<!-- 7 AI-assisted analysis -->
+<section class="slide light">
+  <div class="kicker">AI-assisted analysis</div>
+  <h2>How we used an LLM in the assessment</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>What the LLM did</h3>
+      <ul><li>Drafted 7 threat hypotheses (T1–T7) and their indicators</li>
+          <li>Turned each into a measurable feature</li>
+          <li>Helped write the analysis code and text</li></ul>
+      <p class="note" style="margin-top:14px">Tool: Claude (Anthropic)</p>
+    </div>
+    <div class="card">
+      <h3>How we checked it</h3>
+      <ul><li>Counted each indicator across all 3 email sources</li>
+          <li>Kept only features that separate the classes</li>
+          <li>Read 35 emails by hand: 16 sample subjects, 10 test errors, 8 missed lures, 1 worked example</li></ul>
+      <p class="note" style="margin-top:14px">Rejected: IP-address links (lift 1.1×) and capital-letter ratio (not higher in malicious mail)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 System design -->
+<section class="slide dark">
+  <div class="kicker">System design</div>
+  <h2>From raw email to a verdict</h2>
+  <div class="flow">
+    <div class="card"><div class="num">01</div><h3>Collect</h3><p>Load labeled emails</p></div><div class="arrow">➜</div>
+    <div class="card"><div class="num">02</div><h3>Clean</h3><p>Fill gaps, tokenize URLs and addresses</p></div><div class="arrow">➜</div>
+    <div class="card"><div class="num">03</div><h3>Features</h3><p>TF-IDF text plus 10 security signals</p></div><div class="arrow">➜</div>
+    <div class="card"><div class="num">04</div><h3>Train</h3><p>LogReg and Naive Bayes</p></div><div class="arrow">➜</div>
+    <div class="card"><div class="num">05</div><h3>Evaluate</h3><p>Precision, recall, F1 on held-out data</p></div><div class="arrow">➜</div>
+    <div class="card"><div class="num">06</div><h3>Recommend</h3><p>Map findings to mitigations</p></div>
+  </div>
+  <div class="foot" style="color:var(--muted-dark)">Python · pandas · scikit-learn · NumPy · Matplotlib</div>
+</section>
+
+<!-- 9 Features -->
+<section class="slide light">
+  <div class="kicker">Feature engineering</div>
+  <h2>What the model looks at</h2>
+  <table>
+    <tr><th>Feature group</th><th>Examples</th><th>Why it signals risk</th></tr>
+    <tr><td>Text content</td><td>TF-IDF of subject and body words and word pairs (50,000 terms)</td><td>Phishing reuses urgent, transactional wording</td></tr>
+    <tr><td>URLs</td><td>Link count, links to raw IP addresses</td><td>Links are the main delivery path</td></tr>
+    <tr><td>Sender</td><td>Display name names a brand or address the domain doesn’t match</td><td>Spoofing hides the real sender</td></tr>
+    <tr><td>Keywords</td><td>Credential, urgency, financial and scam word counts</td><td>Credential and payment lures</td></tr>
+    <tr><td>Structure</td><td>Capital-letter ratio, “!” count, body length</td><td>Pressure tactics and crafted layouts</td></tr>
+  </table>
+</section>
+
+<!-- 10 Model selection -->
+<section class="slide light">
+  <div class="kicker">Model selection</div>
+  <h2>Two candidates, one choice</h2>
+  <div class="grid g2">
+    <div class="card"><div class="num">Model A</div><h3>TF-IDF + indicators + Logistic Regression</h3><p>Combines word patterns with our security indicators. Interpretable: the weights show which words and signals push an email toward phishing.</p></div>
+    <div class="card"><div class="num">Model B (baseline)</div><h3>TF-IDF + Multinomial Naive Bayes</h3><p>The classic text and spam baseline. Trains in seconds, but uses word counts only and assumes they are independent.</p></div>
+  </div>
+  <div class="card" style="margin-top:26px">
+    <h3>Selected: Model A</h3>
+    <p>It missed 12 malicious test emails against Naive Bayes’s 103, caught 19.1% of outside Nazario phishing against 0.6%, and its weights explain every flag to an analyst.</p>
+  </div>
+</section>
+
+<!-- 11 Evaluation -->
+<section class="slide light">
+  <div class="kicker">Evaluation</div>
+  <h2>How each model performed</h2>
+  <table>
+    <tr><th>Model</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1-score</th><th class="n">Recall on Nazario</th></tr>
+    <tr class="win"><td>A: LogReg + indicators</td><td class="n">0.9957</td><td class="n">0.9950</td><td class="n">0.9973</td><td class="n">0.9961</td><td class="n">19.1%</td></tr>
+    <tr><td>B: Naive Bayes</td><td class="n">0.9865</td><td class="n">0.9993</td><td class="n">0.9764</td><td class="n">0.9877</td><td class="n">0.6%</td></tr>
+  </table>
+  <p style="font-size:26px;color:var(--body);margin-top:34px;line-height:1.4"><b style="color:var(--ink)">Recall matters most here:</b> a missed phishing email can lead to a breach, while a false alarm costs a user a few seconds. Precision keeps alert fatigue down.</p>
+  <p class="note">CEAS-2008 test split: 7,831 emails never seen in training (20%; no duplicates in the corpus). Nazario: 1,563 phishing emails from a different source. Scores are for the phishing class. 5-fold CV F1: 0.9945 ± 0.0010 (A), 0.9860 ± 0.0007 (B).</p>
+</section>
+
+<!-- 12 Error analysis -->
+<section class="slide light">
+  <div class="kicker">Error analysis</div>
+  <h2>Where the model gets it wrong</h2>
+  <div class="split">
+    <div class="cm">
+      <div></div><div class="h">Predicted phishing</div><div class="h">Predicted legitimate</div>
+      <div class="rl">Actually phishing</div>
+      <div class="cell good"><b>4,357</b>Caught (true positive)</div>
+      <div class="cell bad"><b>12</b>Missed: the dangerous error (false negative)</div>
+      <div class="rl">Actually legitimate</div>
+      <div class="cell bad"><b>22</b>False alarm (false positive)</div>
+      <div class="cell good"><b>3,440</b>Correctly passed (true negative)</div>
+    </div>
+    <div>
+      <h3 style="font-size:26px;margin-bottom:10px">What the misses have in common</h3>
+      <p style="font-size:20px;color:var(--body);line-height:1.45;margin-bottom:24px">Spam padded with random words or copied novel text, bounce notices and short link-only notes: nothing that looks like 2008 spam vocabulary. On Nazario, the misses are short “account verification” and “action required” lures.</p>
+      <h3 style="font-size:26px;margin-bottom:10px">What the false alarms have in common</h3>
+      <p style="font-size:20px;color:var(--body);line-height:1.45">Real newsletters and mailing-list posts that mention pharmacies, health products or spam itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 Strengths and limitations -->
+<section class="slide dark">
+  <div class="kicker">Strengths and limitations</div>
+  <h2>An honest look at the system</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Strengths</h3><ul>
+      <li>Catches new wording that fixed rules miss</li>
+      <li>Fast enough to score mail as it arrives</li>
+      <li>Features are explainable to an analyst</li>
+      <li>Built only on open tools and public data</li>
+      <li>Fixable: retraining with real phishing lifted outside detection from 19.6% to 96.6%</li></ul></div>
+    <div class="card"><h3>Limitations</h3><ul>
+      <li>Trained on one dataset that may be dated</li>
+      <li>Attackers can adapt wording to evade it</li>
+      <li>Reads text only, not images or attachment contents</li>
+      <li>Topic bias: CEAS-only model catches just 19.1% of real phishing</li>
+      <li>English only; Filipino or Taglish lures would likely be missed</li></ul></div>
+  </div>
+</section>
+
+<!-- 14 Mitigations -->
+<section class="slide light">
+  <div class="kicker">Mitigation and recommendations</div>
+  <h2>Each finding mapped to a fix</h2>
+  <table>
+    <tr><th>Finding</th><th>Recommendation</th><th>NIST CSF 2.0</th></tr>
+    <tr><td>Sender spoofing</td><td>Enforce SPF, DKIM and DMARC with a reject policy</td><td>Protect</td></tr>
+    <tr><td>Suspicious links</td><td>Rewrite and sandbox URLs at the gateway; block newly registered domains</td><td>Protect</td></tr>
+    <tr><td>Credential requests</td><td>Phishing-resistant MFA and a password manager for all staff</td><td>Protect</td></tr>
+    <tr><td>Urgency and impersonation</td><td>Awareness training with regular simulated phishing</td><td>Protect</td></tr>
+    <tr><td>Emails the model flags</td><td>Quarantine, alert the SOC, add a “Report phish” button</td><td>Detect</td></tr>
+    <tr><td>Confirmed phishing</td><td>Incident playbook: contain, reset credentials, purge similar mail, review</td><td>Respond, Recover</td></tr>
+  </table>
+</section>
+
+<!-- 15 Ethics -->
+<section class="slide dark">
+  <div class="kicker">Ethics and AI use</div>
+  <h2>Using AI responsibly</h2>
+  <div class="grid g3">
+    <div class="card"><h3>AI use disclosure</h3><p>We used Claude (Anthropic) for indicator discovery, feature ideas, code and drafting. Every claim was checked against the data, and all code was reviewed by the group.</p></div>
+    <div class="card"><h3>Data privacy</h3><p>The datasets are public research corpora but not anonymized, so we show only short subject lines and contact no one in them. In a real deployment, mail content stays inside the organization.</p></div>
+    <div class="card"><h3>Human in the loop</h3><p>The model flags and quarantines. A person decides. False positives are reviewable, and the model is retrained as attacks change.</p></div>
+  </div>
+</section>
+
+<!-- 16 Wrap-up -->
+<section class="slide accent">
+  <div class="kicker">Wrap-up</div>
+  <h1 style="margin-top:150px;font-size:96px">Questions?</h1>
+  <p style="font-size:26px;margin-top:24px;line-height:1.4">Our model caught 99.7% of malicious mail on the CEAS test set but only 19.1% of real outside phishing. Retraining with real phishing raised that to 96.6%, and each finding maps to a concrete fix.</p>
+  <div style="position:absolute;left:97px;bottom:130px;font-size:22px">Code and report: github.com/ClideHiraji/Final-Project-IT-113</div>
+  <div style="position:absolute;left:97px;bottom:80px;font-size:22px">Jagape &amp; Guhiting · IT113 · December 16, 2026</div>
+</section>
+
+</body>
+</html>
