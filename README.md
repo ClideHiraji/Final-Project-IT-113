@@ -8,15 +8,15 @@ The whole system is one notebook, [`phishing_detection.ipynb`](phishing_detectio
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC | Nazario phishing detected |
 |---|---|---|---|---|---|---|
-| LogReg (TF-IDF + indicators) | 0.9957 | 0.9950 | 0.9973 | 0.9961 | 0.9996 | 19.1% |
+| LogReg (TF-IDF + indicators) | 0.9960 | 0.9952 | 0.9977 | 0.9965 | 0.9995 | 18.3% |
 | Naive Bayes (TF-IDF) | 0.9865 | 0.9993 | 0.9764 | 0.9877 | 0.9997 | 0.6% |
-| LogReg retrained with half of Nazario | 0.9954 | 0.9934 | 0.9984 | 0.9959 | 0.9997 | 96.6% (held-out half) |
+| LogReg retrained with half of Nazario | 0.9955 | 0.9934 | 0.9986 | 0.9960 | 0.9997 | 96.0% (held-out half) |
 
 Main finding: near-perfect scores on the CEAS-2008 test set, but the CEAS-only models miss most modern phishing, because CEAS "malicious" mail is mostly 2008 spam. Retraining with real phishing examples fixes most of that gap. Full numbers are in `results/metrics.json`.
 
 ## How to run
 
-You need Python 3.10 or newer.
+You need Python 3.11 or newer. `requirements.txt` pins the exact library versions that produced the committed results (tested on Python 3.11.9); other versions run fine but can shift the Logistic Regression numbers slightly.
 
 ```bash
 git clone https://github.com/ClideHiraji/Final-Project-IT-113.git
@@ -32,6 +32,10 @@ Or run it headless:
 ```bash
 jupyter nbconvert --to notebook --execute --inplace phishing_detection.ipynb
 ```
+
+Or as a plain script (same code, exported from the notebook): `python phishing_detection.py`.
+
+To test the model on an email of your own, use `check_email(sender, subject, body)` in Section 10 of the notebook.
 
 A full run takes about 2 minutes on a laptop (no GPU needed). Results are seeded (`RANDOM_STATE = 42`), so re-runs give the same numbers. The notebook writes:
 

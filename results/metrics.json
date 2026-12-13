@@ -13,11 +13,11 @@
   },
   "test_metrics": {
     "LogReg (TF-IDF + indicators)": {
-      "accuracy": 0.9957,
-      "precision": 0.995,
-      "recall": 0.9973,
-      "f1": 0.9961,
-      "roc_auc": 0.9996
+      "accuracy": 0.996,
+      "precision": 0.9952,
+      "recall": 0.9977,
+      "f1": 0.9965,
+      "roc_auc": 0.9995
     },
     "Naive Bayes (TF-IDF)": {
       "accuracy": 0.9865,
@@ -30,12 +30,12 @@
   "confusion_matrices": {
     "LogReg (TF-IDF + indicators)": [
       [
-        3440,
-        22
+        3441,
+        21
       ],
       [
-        12,
-        4357
+        10,
+        4359
       ]
     ],
     "Naive Bayes (TF-IDF)": [
@@ -51,34 +51,34 @@
   },
   "cv_f1_train_5fold": {
     "LogReg (TF-IDF + indicators)": {
-      "f1_mean": 0.9944863149647798,
-      "f1_std": 0.000977104022728712
+      "f1_mean": 0.9945147757634526,
+      "f1_std": 0.0010258780170257485
     },
     "Naive Bayes (TF-IDF)": {
-      "f1_mean": 0.9860261301628078,
-      "f1_std": 0.0006613645897768378
+      "f1_mean": 0.985967361088352,
+      "f1_std": 0.0006533479212254824
     }
   },
   "nazario_recall": {
-    "LogReg (TF-IDF + indicators)": 0.19129878438899553,
+    "LogReg (TF-IDF + indicators)": 0.18298144593730006,
     "Naive Bayes (TF-IDF)": 0.006397952655150352
   },
   "mitigation_retrain": {
     "LogReg trained on CEAS only": {
-      "accuracy": 0.9957,
-      "precision": 0.995,
-      "recall": 0.9973,
-      "f1": 0.9961,
-      "roc_auc": 0.9996,
-      "nazario_heldout_recall": 0.1957
+      "accuracy": 0.996,
+      "precision": 0.9952,
+      "recall": 0.9977,
+      "f1": 0.9965,
+      "roc_auc": 0.9995,
+      "nazario_heldout_recall": 0.1893
     },
     "LogReg retrained with Nazario half": {
-      "accuracy": 0.9954,
+      "accuracy": 0.9955,
       "precision": 0.9934,
-      "recall": 0.9984,
-      "f1": 0.9959,
+      "recall": 0.9986,
+      "f1": 0.996,
       "roc_auc": 0.9997,
-      "nazario_heldout_recall": 0.9655
+      "nazario_heldout_recall": 0.9604
     }
   }
 }

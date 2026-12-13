@@ -1,25 +1,23 @@
 #!/usr/bin/env python
 # coding: utf-8
-# Generated from phishing_detection.ipynb; the notebook is the source of truth.
 
 # # AI/ML-Based Phishing Email Threat Detection
 # **IT113 Information Assurance and Security 2 — Final Term Project**
-#
+# 
 # This notebook is the working system behind the project report. It:
-#
+# 
 # 1. Loads a public, labeled email corpus and explains its structure and security relevance.
 # 2. Runs a vulnerability and threat assessment: which attack patterns are present, and how strongly each one shows up in malicious versus legitimate mail.
 # 3. Trains two text classifiers (TF-IDF + Logistic Regression, TF-IDF + Multinomial Naive Bayes).
 # 4. Evaluates them with accuracy, precision, recall, F1, ROC-AUC and confusion matrices, plus an external test on real phishing emails from a different source and era.
 # 5. Interprets the results in a security context and lists strengths and limitations.
-#
+# 
 # Everything is seeded (`RANDOM_STATE = 42`), so re-running gives the same numbers. Figures are saved to `figures/` and the metrics to `results/metrics.json` for the report.
-
 
 # ## 1. Setup
 
+# In[1]:
 
-# In[ ]:
 
 import json, re, time
 from pathlib import Path
@@ -28,6 +26,7 @@ import numpy as np
 import pandas as pd
 import warnings
 import matplotlib.pyplot as plt
+from IPython.display import display
 
 from sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -51,9 +50,9 @@ plt.rcParams["figure.dpi"] = 110
 
 
 # ## 2. Dataset
-#
+# 
 # **Primary dataset: CEAS-2008** (`data/CEAS_08.csv.gz`), from the curated phishing email datasets released by Champa, Rabbi and Zibran (2024) and redistributed on Kaggle as the *Phishing Email Dataset*. It comes from the CEAS 2008 anti-spam challenge. Each row is one email with:
-#
+# 
 # | column | meaning |
 # |---|---|
 # | `sender` | From header (display name and address) |
@@ -62,13 +61,13 @@ plt.rcParams["figure.dpi"] = 110
 # | `subject`, `body` | message text |
 # | `urls` | 1 if the body contains a URL, else 0 |
 # | `label` | 1 = malicious (spam/phishing), 0 = legitimate |
-#
+# 
 # **External test set: Nazario phishing corpus** (`data/Nazario.csv.gz`), same curated release and same columns. It holds only phishing emails (label 1) collected by Jose Nazario (the copy used here is dated 2015 to 2022). It is never used for training. We use it to check whether the model catches real phishing from a different source and time period.
-#
+# 
 # > Note on labels: CEAS-2008 "malicious" mail is mostly spam with phishing mixed in, and legitimate mail is largely technical mailing-list traffic. This matters for interpretation and is discussed in section 8.
 
+# In[2]:
 
-# In[ ]:
 
 df = pd.read_csv(DATA / "CEAS_08.csv.gz")
 naz = pd.read_csv(DATA / "Nazario.csv.gz")
@@ -78,8 +77,8 @@ df.head(3)
 
 # ## 3. Data exploration
 
+# In[3]:
 
-# In[ ]:
 
 print(df.dtypes, "\n")
 print("Missing values:\n", df.isna().sum(), "\n")
@@ -89,7 +88,8 @@ counts = df["label"].value_counts().rename({0: "legitimate", 1: "malicious"})
 print("\nClass balance:\n", pd.concat([counts, (counts / len(df) * 100).round(1).rename("%")], axis=1))
 
 
-# In[ ]:
+# In[4]:
+
 
 # Fill the few missing text fields so string operations never fail.
 # Drop 2 mbox "folder internal data" placeholder rows that are not real emails.
@@ -105,7 +105,8 @@ naz["year"] = naz["date"].str.extract(r"(\d{4})")[0]
 print("\nNazario years:", naz["year"].min(), "to", naz["year"].max())
 
 
-# In[ ]:
+# In[5]:
+
 
 df["body_len"] = df["body"].str.len()
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
@@ -118,7 +119,8 @@ plt.tight_layout(); plt.savefig(FIG / "eda_overview.png", bbox_inches="tight"); 
 print(df.groupby("label")["body_len"].median().rename({0: "legitimate", 1: "malicious"}))
 
 
-# In[ ]:
+# In[6]:
+
 
 print("Sample malicious subjects:")
 print(df[df.label == 1]["subject"].sample(8, random_state=RANDOM_STATE).to_string(index=False))
@@ -126,7 +128,8 @@ print("\nSample legitimate subjects:")
 print(df[df.label == 0]["subject"].sample(8, random_state=RANDOM_STATE).to_string(index=False))
 
 
-# In[ ]:
+# In[7]:
+
 
 sender_domain = df["sender"].str.extract(r"@([\w.-]+)")[0].str.lower()
 print("Top legitimate sender domains:\n", sender_domain[df.label == 0].value_counts().head(8))
@@ -134,12 +137,12 @@ print("\nTop malicious sender domains:\n", sender_domain[df.label == 1].value_co
 
 
 # ## 4. Vulnerability and threat assessment
-#
+# 
 # Email is the main entry point for social-engineering attacks. The weakness being exploited is mostly human (users trust what looks familiar and react to pressure), helped by technical gaps such as SMTP letting anyone write any `From` display name.
-#
+# 
 # ### 4.1 Threat hypotheses (AI-assisted)
 # We used an LLM (Claude) to draft a list of phishing and spam threat categories and the textual indicators an analyst would look for. Each one is a **hypothesis**: section 4.2 tests it against the data, so we only keep claims the data supports.
-#
+# 
 # | ID | Threat | Indicators we look for | Security risk |
 # |---|---|---|---|
 # | T1 | Credential harvesting | "verify", "account", "password", "login", "suspended" | account takeover |
@@ -150,8 +153,8 @@ print("\nTop malicious sender domains:\n", sender_domain[df.label == 1].value_co
 # | T6 | Scam and pharma spam | "viagra", "pills", "pharmacy", "replica", "free", "offer" | fraud, malware vector, productivity loss |
 # | T7 | Obfuscation / shouting | high share of capital letters, many "!" | filter evasion, pressure |
 
+# In[8]:
 
-# In[ ]:
 
 URL_RE = re.compile(r"(https?://\S+|www\.\S+)", re.I)
 IP_URL_RE = re.compile(r"https?://\d{1,3}(?:\.\d{1,3}){3}", re.I)
@@ -204,8 +207,8 @@ print(f"Indicators computed in {time.time() - t0:.1f}s:", IND_COLS)
 # ### 4.2 Validating the hypotheses against the data
 # For each indicator: the share of emails where it fires (value > 0) in legitimate mail, CEAS malicious mail and Nazario phishing, and the **lift** (how many times more common it is in malicious than legitimate mail). Lift well above 1 supports the hypothesis; near or below 1 means the indicator does not separate the classes in this data.
 
+# In[9]:
 
-# In[ ]:
 
 flag = lambda X: (X > 0).mean() * 100
 binary_cols = [c for c in IND_COLS if c not in ("T7_caps_ratio", "log_body_len")]
@@ -224,14 +227,16 @@ cont = pd.DataFrame({
 display(val.round(2)); display(cont.round(3))
 
 
-# In[ ]:
+# In[10]:
+
 
 ax = val[["legit_%", "malicious_%", "nazario_phish_%"]].plot.barh(figsize=(9, 4.5), color=["#4C78A8", "#E45756", "#F58518"])
 ax.set_xlabel("% of emails where the indicator fires"); ax.set_title("Threat indicators by class")
 ax.invert_yaxis(); plt.tight_layout(); plt.savefig(FIG / "threat_indicators.png", bbox_inches="tight"); plt.show()
 
 
-# In[ ]:
+# In[11]:
+
 
 # Cross-check with real samples: one Nazario phishing email that fires several indicators.
 score = (ind_naz[binary_cols] > 0).sum(axis=1)
@@ -242,30 +247,29 @@ print("From:", ex["sender"]); print("Subject:", ex["subject"]); print(ex["body"]
 
 # ### 4.3 What the assessment shows
 # The data supports some hypotheses and contradicts others, and it shows that CEAS "malicious" mail and real phishing look different:
-#
+# 
 # - **CEAS malicious mail is spam-shaped.** Scam/pharma vocabulary (T6, lift ≈ 1.6) and exclamation marks (T7, ≈ 1.5) are more common than in legitimate mail, and bodies are much shorter (median ≈ 280 vs ≈ 1,250 characters).
 # - **Real phishing (Nazario) is credential- and pressure-shaped.** Credential terms (T1) fire in ≈ 71% of Nazario phishing vs ≈ 11% of legitimate mail (lift ≈ 6), urgency terms (T2) in ≈ 24% (lift ≈ 6), financial terms (T3) lift ≈ 3, and display-name spoofing (T5) fires in ≈ 10% of Nazario vs 0.4% of legitimate mail (lift ≈ 26).
 # - **The same indicators are *rarer* in CEAS malicious mail than in legitimate mail** (T1 lift 0.14): technical mailing lists talk about accounts, passwords and logins all the time. A keyword rule like "flag emails that mention passwords" would block developers and miss spam.
 # - **Link presence (T4) does not separate the CEAS classes** (≈ 68% in both) because mailing-list mail is full of links. Links to raw IP addresses are rare everywhere.
 # - **Capital-letter ratio (T7)** is not higher in CEAS malicious mail, so that hypothesis is not supported here.
-#
+# 
 # Security conclusion: the corpus contains several distinct threats, no single indicator is reliable, and a model trained only on CEAS-2008 is likely to learn "spam vs. mailing list" rather than "phishing vs. legitimate". We test exactly that risk in section 7.
 
-
 # ## 5. Feature engineering and model design
-#
+# 
 # **Text features:** subject and body are joined, URLs are replaced by a `urltoken` and e-mail addresses by `emailtoken` (so the model learns "has a link" rather than memorising one domain), then turned into TF-IDF vectors of words and two-word phrases (top 50,000 terms, seen in at least 2 emails, sublinear term frequency).
-#
+# 
 # **Indicator features:** the 10 threat indicators from section 4 (scaled), added to the Logistic Regression model.
-#
+# 
 # **Why these models**
 # - *Logistic Regression*: a strong, fast baseline for sparse text; its coefficients show which words push an email towards "malicious", so analysts can audit it. It also accepts the mixed TF-IDF + indicator features.
 # - *Multinomial Naive Bayes*: the classic spam-filter algorithm; very fast to train and works well with word counts, used here on TF-IDF text only (it needs non-negative inputs).
-#
+# 
 # **Split:** stratified 80/20 train/test split with a fixed seed. The vectorizer and scaler are fitted inside a scikit-learn `Pipeline`, so they only ever see training data (no leakage into the test set).
 
+# In[12]:
 
-# In[ ]:
 
 def clean(s):
     s = URL_RE.sub(" urltoken ", s)
@@ -281,7 +285,8 @@ print("train:", X_train.shape[0], "test:", X_test.shape[0],
       "| malicious share train/test: %.3f / %.3f" % (y_train.mean(), y_test.mean()))
 
 
-# In[ ]:
+# In[13]:
+
 
 tfidf = lambda: TfidfVectorizer(lowercase=True, ngram_range=(1, 2), min_df=2,
                                 max_features=50_000, sublinear_tf=True, stop_words="english")
@@ -304,7 +309,7 @@ for name, m in models.items():
 
 
 # ## 6. Evaluation
-#
+# 
 # Metrics, with "malicious" as the positive class:
 # - **Accuracy**: share of all emails classified correctly.
 # - **Precision**: of the emails flagged malicious, how many really are. Low precision means legitimate mail gets quarantined (user friction, missed business mail).
@@ -312,8 +317,8 @@ for name, m in models.items():
 # - **F1**: harmonic mean of precision and recall.
 # - **ROC-AUC**: how well the model ranks malicious above legitimate across all thresholds (1.0 is perfect, 0.5 is random).
 
+# In[14]:
 
-# In[ ]:
 
 def evaluate(m, X_, y_):
     p = m.predict(X_); s = m.predict_proba(X_)[:, 1]
@@ -325,14 +330,16 @@ res_df = pd.DataFrame(results).T.round(4)
 res_df
 
 
-# In[ ]:
+# In[15]:
+
 
 for name, m in models.items():
     print(f"=== {name} ===")
     print(classification_report(y_test, m.predict(X_test), target_names=["legitimate", "malicious"], digits=4))
 
 
-# In[ ]:
+# In[16]:
+
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))
 cms = {}
@@ -346,7 +353,8 @@ for name, cm in cms.items():
     print(f"{name}: TN={tn} FP={fp} FN={fn} TP={tp}")
 
 
-# In[ ]:
+# In[17]:
+
 
 fig, ax = plt.subplots(figsize=(5.5, 4.5))
 for name, m in models.items():
@@ -358,8 +366,8 @@ plt.tight_layout(); plt.savefig(FIG / "roc_curves.png", bbox_inches="tight"); pl
 # ### 6.1 Stability check: 5-fold cross-validation on the training set
 # A single split can be lucky. Cross-validated F1 on the training data shows whether the result is stable.
 
+# In[18]:
 
-# In[ ]:
 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 cv_scores = {}
@@ -372,8 +380,8 @@ for name, m in models.items():
 # ## 7. External test: real phishing from another source (Nazario, 2015–2022)
 # All Nazario emails are phishing, so the only meaningful metric is **recall (detection rate)**: the share we flag as malicious. This tests generalisation to a different source and to newer phishing than the 2008 training data.
 
+# In[19]:
 
-# In[ ]:
 
 naz_recall = {}
 for name, m in models.items():
@@ -391,11 +399,11 @@ by_year.round(3).T
 
 # ### 7.1 Mitigation experiment: retrain with real phishing examples
 # The low Nazario detection rate is a **model vulnerability**: attackers whose lures look like modern credential phishing get through. The standard fix is to retrain with recent, representative phishing. We add a random half of Nazario to the training data, keep the other half as an unseen test, and compare both models on the same held-out half and on the original CEAS test set.
-#
+# 
 # Caveat: all Nazario emails come from one collection, so part of the gain may come from source-specific style. It still shows the direction a real deployment should take: keep feeding newly reported phishing back into training.
 
+# In[20]:
 
-# In[ ]:
 
 naz_train_idx, naz_test_idx = train_test_split(X_naz.index, test_size=0.5, random_state=RANDOM_STATE)
 X_aug = pd.concat([X_train, X_naz.loc[naz_train_idx]])
@@ -423,8 +431,8 @@ plt.tight_layout(); plt.savefig(FIG / "mitigation_retrain.png", bbox_inches="tig
 # ### 8.1 What the model learned
 # The largest Logistic Regression coefficients show the words and indicators that push a prediction towards malicious or legitimate. Analysts can sanity-check them: a model leaning on meaningless tokens would be a red flag.
 
+# In[21]:
 
-# In[ ]:
 
 lr = models["LogReg (TF-IDF + indicators)"]
 names = lr.named_steps["features"].get_feature_names_out()
@@ -442,8 +450,8 @@ print("Indicator coefficients (positive = pushes towards malicious):\n", ind_coe
 # ### 8.2 Error analysis
 # False negatives are attacks that would reach the inbox; false positives are legitimate emails that would be blocked. Reading a few shows what the model struggles with.
 
+# In[22]:
 
-# In[ ]:
 
 pred = lr.predict(X_test)
 test_rows = df.loc[X_test.index]
@@ -463,11 +471,11 @@ print(missed_naz["subject"].sample(min(8, len(missed_naz)), random_state=RANDOM_
 
 
 # ### 8.3 Strengths
-# - **Very high accuracy on in-distribution mail** (Logistic Regression: accuracy ≈ 99.6%, F1 ≈ 99.6%, only 12 missed malicious emails out of 4,369 in the test set) with simple, fast, cheap models (training takes seconds on a laptop; no GPU).
+# - **Very high accuracy on in-distribution mail** (Logistic Regression: accuracy ≈ 99.6%, F1 ≈ 99.6%, only 10 missed malicious emails out of 4,369 in the test set) with simple, fast, cheap models (training takes seconds on a laptop; no GPU).
 # - **Explainable**: Logistic Regression weights and the threat-indicator table let an analyst see *why* an email was flagged, which supports triage and audit.
 # - **Reproducible**: public data, fixed seed, leakage-safe pipeline, cross-validation to confirm stability.
 # - **Tested beyond the training source**: the Nazario test exposed a weakness that the benchmark score hides, and the retraining experiment shows how to fix it.
-#
+# 
 # ### 8.4 Limitations
 # - **Label and topic bias**: CEAS-2008 malicious mail is mostly spam, and legitimate mail is mostly technical mailing lists. The top model words confirm it ("wrote", "python", "opensuse", "patch" mean legitimate; "replica", "watches", "love", "cnn" mean malicious). The ≈ 99.6% test accuracy therefore measures "spam vs. mailing list" and overstates how well the model would separate phishing from ordinary business email.
 # - **Poor transfer to real, modern phishing**: the CEAS-only models catch almost all CEAS malicious mail but only about 1 in 5 Nazario phishing emails (Logistic Regression) and almost none with Naive Bayes. Typical misses are short "account security / mailbox quota / confirm ownership" lures, which look nothing like 2008 spam. Retraining with real phishing (section 7.1) closes most of that gap.
@@ -476,15 +484,14 @@ print(missed_naz["subject"].sample(min(8, len(missed_naz)), random_state=RANDOM_
 # - **Evasion**: attackers can avoid trigger words, use images instead of text, or write fluent LLM-generated lures. Bag-of-words models are easy to probe and evade.
 # - **Simple heuristics**: the spoofing and keyword indicators are deliberately basic and miss many real cases (low firing rate for T5).
 # - **English only**, and false positives still block some legitimate mail, so a human review path is needed.
-#
+# 
 # ### 8.5 Real-world applicability
 # After retraining on current, organisation-specific phishing (including user-reported emails), this is suitable as **one scoring layer** in an email security gateway: score each inbound message, quarantine high scores, add a warning banner for medium scores, and send user-reported emails back as new training data. It should sit beside, not replace, authentication checks (SPF/DKIM/DMARC), URL sandboxing and user awareness training. Mitigation recommendations based on these findings are in the report.
 
-
 # ## 9. Save results for the report
 
+# In[23]:
 
-# In[ ]:
 
 summary = {
     "dataset": {"name": "CEAS-2008 (Champa et al. 2024 curated phishing datasets)", "n_emails": int(len(df)),
@@ -501,11 +508,48 @@ summary = {
 print(json.dumps(summary, indent=2, default=float))
 
 
+# ## 10. Try it: check any email
+# Paste an email's sender, subject and body into `check_email` to see what the models decide. It runs the same cleaning and indicator code as training, then scores the email with the CEAS-only model and the model retrained with real phishing (Section 7.1). A score is the model's probability that the email is malicious; 0.5 or more means it is flagged.
+# 
+# The examples below are new, hand-written emails that are not in either dataset. The last one is a legitimate class announcement that the models wrongly flag, which shows the topic bias from Section 7: plain, non-technical mail looks unusual to a model whose legitimate training mail is mostly mailing lists.
+
+# In[24]:
+
+
+def check_email(sender, subject, body):
+    d = pd.DataFrame([{"sender": sender, "subject": subject, "body": body}])
+    X_new = pd.concat([indicators(d), (d["subject"] + " " + d["body"]).map(clean).rename("text")], axis=1)
+    for name, m in [("CEAS-only LogReg", models["LogReg (TF-IDF + indicators)"]),
+                    ("Retrained LogReg", retrained)]:
+        p = m.predict_proba(X_new)[0, 1]
+        print(f"{name:17s} {p:.3f}  ->  {'PHISHING / MALICIOUS' if p >= 0.5 else 'legitimate'}")
+    fired = [k for k, v in indicators(d).iloc[0].items() if k not in ("T7_caps_ratio", "log_body_len") and v > 0]
+    print("Indicators fired:", ", ".join(fired) or "none")
+
+examples = [
+    ("PayPal Security <security@paypa1-alerts.com>", "Your account has been suspended",
+     "Dear customer, we detected unusual activity. Verify your password immediately at "
+     "http://paypa1-verify.com/login or your account will be closed within 24 hours."),
+    ("Accounts Payable <ap@vendor-invoices.biz>", "Overdue invoice - wire transfer required",
+     "Hello, please process the attached invoice today. Wire transfer the payment to our new bank account urgently."),
+    ("Maria Santos <maria.santos@gmail.com>", "Notes from Tuesday's meeting",
+     "Hi team, attached are the notes from our project meeting. Let's finalize the slides by Friday. Thanks!"),
+    ("Prof. Reyes <reyes@university.edu.ph>", "IT113 final project schedule",
+     "Good day class, the final project defense will be on December 16. Please submit your report before then."),
+]
+for sender, subject, body in examples:
+    print(f"\n--- {subject}")
+    check_email(sender, subject, body)
+
+# Try your own:
+# check_email("Name <someone@example.com>", "Subject here", "Body text here")
+
+
 # ## AI use and ethics statement
 # - **AI assistance:** An LLM (Claude, by Anthropic) helped draft the threat hypotheses in section 4.1, the indicator rules and parts of this notebook's code and text. Every AI-suggested indicator was tested against the data in section 4.2 before being used, and all numbers in this notebook are produced by the code, not by the AI.
 # - **Data:** Both datasets are public research corpora. They contain real email addresses and message text; we use them only for research, do not attempt to contact anyone in them, and do not republish individual emails beyond short excerpts for analysis.
 # - **Responsible use:** The model and indicator list are for defence. A phishing classifier can also be used by attackers to test lures against it, which is one reason a deployed filter should be combined with other controls and retrained regularly.
-#
+# 
 # ## References
 # - Champa, A. I., Rabbi, M. F., & Zibran, M. F. (2024). *Curated Datasets and Feature Analysis for Phishing Email Detection with Machine Learning.* IEEE 3rd International Conference on Computing and Machine Intelligence (ICMI).
 # - CEAS 2008 Live Spam Challenge corpus.
