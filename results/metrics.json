@@ -1,0 +1,84 @@
+{
+  "dataset": {
+    "name": "CEAS-2008 (Champa et al. 2024 curated phishing datasets)",
+    "n_emails": 39154,
+    "n_malicious": 21842,
+    "n_legitimate": 17312,
+    "train_size": 31323,
+    "test_size": 7831
+  },
+  "external_test": {
+    "name": "Nazario phishing corpus",
+    "n_emails": 1563
+  },
+  "test_metrics": {
+    "LogReg (TF-IDF + indicators)": {
+      "accuracy": 0.9957,
+      "precision": 0.995,
+      "recall": 0.9973,
+      "f1": 0.9961,
+      "roc_auc": 0.9996
+    },
+    "Naive Bayes (TF-IDF)": {
+      "accuracy": 0.9865,
+      "precision": 0.9993,
+      "recall": 0.9764,
+      "f1": 0.9877,
+      "roc_auc": 0.9997
+    }
+  },
+  "confusion_matrices": {
+    "LogReg (TF-IDF + indicators)": [
+      [
+        3440,
+        22
+      ],
+      [
+        12,
+        4357
+      ]
+    ],
+    "Naive Bayes (TF-IDF)": [
+      [
+        3459,
+        3
+      ],
+      [
+        103,
+        4266
+      ]
+    ]
+  },
+  "cv_f1_train_5fold": {
+    "LogReg (TF-IDF + indicators)": {
+      "f1_mean": 0.9944863149647798,
+      "f1_std": 0.000977104022728712
+    },
+    "Naive Bayes (TF-IDF)": {
+      "f1_mean": 0.9860261301628078,
+      "f1_std": 0.0006613645897768378
+    }
+  },
+  "nazario_recall": {
+    "LogReg (TF-IDF + indicators)": 0.19129878438899553,
+    "Naive Bayes (TF-IDF)": 0.006397952655150352
+  },
+  "mitigation_retrain": {
+    "LogReg trained on CEAS only": {
+      "accuracy": 0.9957,
+      "precision": 0.995,
+      "recall": 0.9973,
+      "f1": 0.9961,
+      "roc_auc": 0.9996,
+      "nazario_heldout_recall": 0.1957
+    },
+    "LogReg retrained with Nazario half": {
+      "accuracy": 0.9954,
+      "precision": 0.9934,
+      "recall": 0.9984,
+      "f1": 0.9959,
+      "roc_auc": 0.9997,
+      "nazario_heldout_recall": 0.9655
+    }
+  }
+}
