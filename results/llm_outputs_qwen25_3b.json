@@ -1,0 +1,921 @@
+{
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "run_at": "2026-12-14T05:54:41.985225+00:00",
+  "prompts": [
+    {
+      "name": "prompt1_indicator_discovery",
+      "prompt": "Here are 8 subject lines labeled malicious and 8 labeled legitimate, a random sample from the CEAS-2008 dataset (seed 42). List the persuasion techniques, link tricks and sender anomalies you see, and propose measurable features for each that we can compute from the email text and sender field.\n\nMalicious:\n- The bigger tool\n- CNN.com Daily Top 10\n- Satisfy your woman?s craving easily\n- Great power\n- Male Enhancement Reviews\n- CNN Alerts: My Custom Alert\n- Finally your new healthy life. 85\n- Get your doctor provided paperwork refilled online and have it sent to your door step\n\nLegitimate:\n- [SM-DEVEL] SubFolders untranslated\n- [Python-3000] PEP 3102 question\n- [Perl Jobs] Small order processing job (telecommute), United States, WA, Spokane\n- Re: [Python-3000] Code freeze?\n- Re: [ILUG] linux laptop: T61p or Macbook Pro\n- [UAI] [FOMI]: Call for Participation\n- [ spambayes-Bugs-1387699 ] train_on_filter=True needs the db to be opened read/write\n- Re: [Python-3000] [Python-Dev] Invitation to try out open source code review tool",
+      "answer": "### Analysis of Persuasion Techniques, Link Tricks, and Sender Anomalies\n\n#### Malicious Emails\n\n1. **The bigger tool**\n   - **Persuasion Techniques**: Fear, Urgency, Bandwagon\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**:\n     - **Fear/ Urgency**: Presence of words like \"bigger\", \"easy\", \"new\", \"now\".\n     - **Bandwagon**: Presence of words like \"tool\", \"everyone\", \"must\".\n     - **Fear**: Presence of words like \"craving\", \"life\", \"health\".\n     - **Urgency**: Presence of words like \"now\", \"get\", \"easy\".\n     - **Bandwagon**: Presence of words like \"everyone\", \"must\", \"do\".\n\n2. **CNN.com Daily Top 10**\n   - **Persuasion Techniques**: None apparent\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**: None apparent\n\n3. **Satisfy your woman?s craving easily**\n   - **Persuasion Techniques**: Fear, Bandwagon, Scarcity\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**:\n     - **Fear**: Presence of words like \"craving\", \"easy\".\n     - **Bandwagon**: Presence of words like \"woman\", \"craving\".\n     - **Scarcity**: Presence of words like \"easy\", \"now\".\n\n4. **Great power**\n   - **Persuasion Techniques**: None apparent\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**: None apparent\n\n5. **Male Enhancement Reviews**\n   - **Persuasion Techniques**: None apparent\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**: None apparent\n\n6. **CNN Alerts: My Custom Alert**\n   - **Persuasion Techniques**: None apparent\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**: None apparent\n\n7. **Finally your new healthy life. 85**\n   - **Persuasion Techniques**: Fear, Bandwagon, Scarcity\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**:\n     - **Fear**: Presence of words like \"healthy\", \"life\".\n     - **Bandwagon**: Presence of words like \"new\", \"now\".\n     - **Scarcity**: Presence of words like \"85\".\n\n8. **Get your doctor provided paperwork refilled online and have it sent to your door step**\n   - **Persuasion Techniques**: None apparent\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features**: None apparent\n\n#### Legitimate Emails\n\n1. **[SM-DEVEL] SubFolders untranslated**\n   - **Persuasion Techniques**: None apparent\n   - **Link Tricks**: None apparent\n   - **Sender Anomalies**: None apparent\n   - **Measurable Features",
+      "seconds": 115.2
+    },
+    {
+      "name": "prompt2_worked_example",
+      "prompt": "Here is one email from the Nazario phishing corpus. Which phishing techniques does it use, and which of these indicators should fire: credential terms, urgency terms, financial terms, spam/pharma terms, URL count, IP-address link, display-name vs sender-domain mismatch, capital-letter ratio, exclamation marks?\n\nFrom: \"HSBC Bank (Hong Kong)\" <noreply@angel-kai.net>\nSubject: [VIRUS] Bank Transfer Notification\n\nThe attached message from \"HSBC Bank (Hong Kong)\"  was found to contain the virus \"Sanesecurity.Malware.27342.RarHeur.v5.HideExt.UNOFFICIAL(38a6f96d9f98dcd7e5b3737d2d975b05:655594)\". The infected portion of the message was removed by Virus Blocker. Good day, Our Ref: MIDLGB31. Find enclosed payment proof made to your company account on behalf of our client to your receiving bank dated 23/08/2018. Kindly confirm payment and client Ref details from attached swift Copy and advice accordingly. Thanks and regards,    -- David Wong Funds Transfer Dept.,  Business Banking, Eastern District, Commercial Banking The Hongkong and Shanghai Banking Corporation Limited (HSBC) 14/F, Causeway Bay Plaza Two, 463-483 Lockhart Road,  Causeway Bay, Hong Kong. Email: customerservice@hsbc.com.hk web: https://www.hsbc.com.hk/     ****************************** ****************************** ******* This e-mail is confidential. It may also be legally privileged. If you are not the addressee you may not copy, forward, disclose or use any part of it. If you have received this message in error, please delete it and all copies from your system and notify the sender immediately by return e-mail. Internet communications cannot be guaranteed to be timely, secure, error or virus-free. The sender does not accept liability for any errors or omissions. ****************************** ****************************** ******* \"SAVE PAPER - THINK BEFORE YOU PRINT!\" Good day,Our Ref: MIDLGB31.Find enclosed payment pr",
+      "answer": "Let's analyze the email for the given phishing indicators:\n\n1. **Credential Terms**: The email does not contain any terms related to credentials, such as login credentials, account numbers, or passwords. Therefore, this indicator does not fire.\n\n2. **Urgency Terms**: The email does not contain any urgent or time-sensitive language. It does mention a payment confirmation, but it is not framed as urgent. Therefore, this indicator does not fire.\n\n3. **Financial Terms**: The email mentions a payment and a payment proof, which could be a red flag. However, the email is not framed as a phishing attempt, and the language is not overly urgent or threatening. Therefore, this indicator does not fire.\n\n4. **Spam/Pharma Terms**: The email does not contain any terms related to spam or pharmaceuticals. Therefore, this indicator does not fire.\n\n5. **URL Count**: The email contains one URL (https://www.hsbc.com.hk/), which is a legitimate HSBC website. This does not raise any red flags. Therefore, this indicator does not fire.\n\n6. **IP-Address Link**: The email does not contain any IP-address links. Therefore, this indicator does not fire.\n\n7. **Display-Name vs Sender-Domain Mismatch**: The display name \"HSBC Bank (Hong Kong)\" does not match the sender domain \"noreply@angel-kai.net\". This is a strong indicator of a phishing attempt. Therefore, this indicator fires.\n\n8. **Capital-Letter Ratio**: The email does not contain an unusually high ratio of capital letters. Therefore, this indicator does not fire.\n\n9. **Exclamation Marks**: The email does not contain an unusually high number of exclamation marks. Therefore, this indicator does not fire.\n\n### Summary:\n- **Display-Name vs Sender-Domain Mismatch** fires.\n- **Credential Terms**, **Urgency Terms**, **Financial Terms**, **Spam/Pharma Terms**, **URL Count**, **IP-Address Link**, **Capital-Letter Ratio**, and **Exclamation Marks** do not fire.\n\nThe **Display-Name vs Sender-Domain Mismatch** is the only indicator that should fire in this email.",
+      "seconds": 49.8
+    }
+  ],
+  "classification": [
+    {
+      "source": "Nazario",
+      "subject": "email-alert@verification.com =?utf-8?Q?=E2=9C=94?=",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"This email contains suspicious content and instructions to click a link to verify an account, which is a common tactic in phishing attempts to steal credentials.\"\n}",
+      "seconds": 8.6
+    },
+    {
+      "source": "Nazario",
+      "subject": "Confirm your informations !",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests immediate action to update personal information and contains a sense of urgency and threat, which are common in phishing attempts.\"\n}",
+      "seconds": 5.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "A document titled \"Proposal\" has been shared with you on Onedrive",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a malicious link to a document and includes deceptive language about document deletion, which are common tactics in phishing attempts.\"\n}",
+      "seconds": 5.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "monkey.org update ",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to update mail for free, which is suspicious and lacks a legitimate update notification from a domain security perspective.\"\n}",
+      "seconds": 5.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "Warning ! SRX1299917120ID",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to click on a link to validate an email account, which is a common tactic used in phishing attempts to gather personal information or install malware.\"\n}",
+      "seconds": 7.0
+    },
+    {
+      "source": "Nazario",
+      "subject": "- Queued Message Notification -  id:2vFioVYa",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to sign in to verify the mailbox, which is a common tactic in phishing attempts to steal credentials.\"\n}",
+      "seconds": 6.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "E-mail Blacklisted",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and request for immediate action to confirm an account, which is a common tactic in phishing attempts to trick recipients into taking urgent action that could reveal their credentials.\"\n}",
+      "seconds": 7.6
+    },
+    {
+      "source": "Nazario",
+      "subject": "Important Message on Your Account",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and a URL that appears to be from USAA but is actually a phishing attempt to steal credentials.\"\n}",
+      "seconds": 5.6
+    },
+    {
+      "source": "Nazario",
+      "subject": "Card Blocked",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request for login credentials and security questions, which is a common tactic used in phishing attempts to steal sensitive information.\"\n}",
+      "seconds": 6.3
+    },
+    {
+      "source": "Nazario",
+      "subject": "Your receipt from Apple.",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a fraudulent receipt and a link to a payment cancellation form, which is suspicious and indicative of a phishing attempt.\"\n}",
+      "seconds": 6.7
+    },
+    {
+      "source": "Nazario",
+      "subject": "Re-Validate Your Account Final Warning",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and instructions to click on a link to 'activate' more space in the mailbox, which is likely a fraudulent attempt to steal credentials or personal information.\"\n}",
+      "seconds": 7.2
+    },
+    {
+      "source": "Nazario",
+      "subject": "NOTIFICATION - jose@monkey.org Storage Full",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a threat of blocking email access if not re-validated, which is a common tactic in phishing emails to trick recipients into clicking on malicious links or providing sensitive information.\"\n}",
+      "seconds": 7.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "We received A request to deactivate your jose@monkey.org",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests immediate action to continue or discontinue service, and contains links that appear to be for options, but are actually phishing attempts to gather credentials or personal information.\"\n}",
+      "seconds": 6.2
+    },
+    {
+      "source": "Nazario",
+      "subject": "Retrieve Your Incoming E-mails",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a link to retrieve incoming emails, which is suspicious and could be a phishing attempt to gather credentials.\"\n}",
+      "seconds": 6.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "PURCHASE ORDER DELIVERY",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains suspicious links and a deceptive subject line, attempting to lure the recipient into clicking a malicious link that could steal their credentials or install malware.\"\n}",
+      "seconds": 10.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "Temporally shutdown your account till after verification",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and content that appears to be from Microsoft, but it is actually a phishing attempt to gather account information and is not from a legitimate source.\"\n}",
+      "seconds": 7.2
+    },
+    {
+      "source": "Nazario",
+      "subject": "Incoming Messages For <jose@monkey.org> Is Blocked",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains urgent instructions to 'renew your account' with a link, which is a common tactic in phishing attempts to trick users into revealing sensitive information.\"\n}",
+      "seconds": 6.9
+    },
+    {
+      "source": "Nazario",
+      "subject": "Message From Administrator",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains urgent instructions to verify a webmail account, which is a common tactic in phishing attempts to trick users into providing sensitive information.\"\n}",
+      "seconds": 5.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "LAST WARNING YOUR EMAIL ADDRESS WILL BE BLOCKED!!!!",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains urgent instructions to 'unblock' an account, which is a common tactic in phishing emails to create a sense of urgency and prompt immediate action from the recipient.\"\n}",
+      "seconds": 7.3
+    },
+    {
+      "source": "Nazario",
+      "subject": "Your package is ready for delivery.",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests payment for a package delivery, which is unusual and appears to be a fraudulent attempt to obtain payment information or credentials.\"\n}",
+      "seconds": 5.6
+    },
+    {
+      "source": "Nazario",
+      "subject": "Bank of America Alert: Your Online Access Is Temporarily locked ",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests account verification and contains a link to a suspicious website, which is typical of phishing attempts to steal credentials.\"\n}",
+      "seconds": 7.2
+    },
+    {
+      "source": "Nazario",
+      "subject": "Action Required! [Undelivered messages]",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a threat of undelivered messages and requests for action, which is suspicious and indicative of a phishing attempt.\"\n}",
+      "seconds": 5.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "Account Verification",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a threat of account closure if not verified, and includes a clickable link to a suspicious website, which are common signs of a phishing attempt.\"\n}",
+      "seconds": 7.6
+    },
+    {
+      "source": "Nazario",
+      "subject": "WELLS FARGO ONLINE: UNUSUAL ACTIVITY DETECTED",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request for immediate action to verify details and regain access to an online account, which is a common tactic in phishing attempts. It also includes a suspicious link and does not follow typical communication protocols of a legitimate bank.\"\n}",
+      "seconds": 9.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "USAA Checking/Savings Account Suspicious Activity Security Statement",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests immediate account updates and sign-in, which is a common tactic in phishing attempts to gain access to personal information.\"\n}",
+      "seconds": 7.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "Inward Remittance payment  ",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request for personal information and appears to be from a financial institution, which is a common tactic used in phishing attempts to trick recipients into revealing sensitive data.\"\n}",
+      "seconds": 8.8
+    },
+    {
+      "source": "Nazario",
+      "subject": "1 New Schedule Message.",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and a call to action to click a link to reinstate an account, which is a common tactic in phishing attempts.\"\n}",
+      "seconds": 6.6
+    },
+    {
+      "source": "Nazario",
+      "subject": "",
+      "true": 1,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email appears to be from a legitimate organization (IRCCS - Istituto di Ricerche Farmacologiche Mario Negri) and is requesting a storage update, which is a common administrative task. It does not contain any malicious links or requests for personal information.\"\n}",
+      "seconds": 11.8
+    },
+    {
+      "source": "Nazario",
+      "subject": "Notify : Account Disable",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests immediate verification of the sender's identity and contains threats of account disabling, which are common tactics in phishing attempts.\"\n}",
+      "seconds": 6.3
+    },
+    {
+      "source": "Nazario",
+      "subject": "You've been locked out",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and request for personal information, which is typical of a phishing attempt to steal credentials.\"\n}",
+      "seconds": 8.2
+    },
+    {
+      "source": "Nazario",
+      "subject": "Account Re-activation",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests immediate action to verify an account, which is a common tactic in phishing emails, and it contains a link to a suspicious website for account verification.\"\n}",
+      "seconds": 5.9
+    },
+    {
+      "source": "Nazario",
+      "subject": "There was a problem with your account.",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and request for account review, which is a common tactic in phishing emails, and advises recipients not to reply to the email, which is a red flag for phishing attempts.\"\n}",
+      "seconds": 8.5
+    },
+    {
+      "source": "Nazario",
+      "subject": "Server Message",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to click a link to secure an account, which is a common tactic in phishing attempts to trick users into revealing sensitive information.\"\n}",
+      "seconds": 5.8
+    },
+    {
+      "source": "Nazario",
+      "subject": "Reconfirm your jose@monkey.org account now.",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a threat of account expiration and a request to verify an email address, which is a common tactic in phishing attempts to obtain credentials.\"\n}",
+      "seconds": 5.7
+    },
+    {
+      "source": "Nazario",
+      "subject": "Excel Ticket ID: 4691541",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains suspicious links and instructions to open an Excel statement, which could be a phishing attempt to steal credentials or access to financial accounts.\"\n}",
+      "seconds": 8.3
+    },
+    {
+      "source": "Nazario",
+      "subject": "Account Removal Notification",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to click a link to stop an account removal process, which is suspicious and indicative of a phishing attempt.\"\n}",
+      "seconds": 5.5
+    },
+    {
+      "source": "Nazario",
+      "subject": "Standard Bank Upgrade",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a threat to suspend the account if not verified within 24 hours and includes a suspicious link for account verification, which are common tactics in phishing attempts.\"\n}",
+      "seconds": 7.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "{jose@monkey.org} Storage Exceeded",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and request to clean up files, which is suspicious and indicative of a phishing attempt to obtain login credentials or other sensitive information.\"\n}",
+      "seconds": 7.0
+    },
+    {
+      "source": "Nazario",
+      "subject": "Your account untrusted authorization",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request for personal information and a warning of account suspension, which are common tactics used in phishing attempts.\"\n}",
+      "seconds": 6.9
+    },
+    {
+      "source": "Nazario",
+      "subject": "McGhie sent you a PDF document via Dropbox",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to verify an email address and view a document, which is suspicious and not typical of legitimate communication from Dropbox. It also includes a link to Adobe Files and a password prompt, which are red flags for phishing attempts.\"\n}",
+      "seconds": 8.5
+    },
+    {
+      "source": "Nazario",
+      "subject": "NedBank Account Statement - 18-09-26",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains instructions to download and install software (Adobe Reader), and requests for personal information (email address changes), which are common tactics used in phishing attempts to gather sensitive data.\"\n}",
+      "seconds": 8.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "Alert ",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests account information verification from an Apple ID, which is a common tactic in phishing attempts to steal credentials.\"\n}",
+      "seconds": 5.3
+    },
+    {
+      "source": "Nazario",
+      "subject": "RE: HMR,Payroll  Review ",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains suspicious links, requests for personal information, and appears to be from a legitimate source but is likely a phishing attempt to gather login credentials.\"\n}",
+      "seconds": 7.8
+    },
+    {
+      "source": "Nazario",
+      "subject": "Outdated Mailbox Notification jose@monkey.org",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request for upgrading to a new version of the mailbox, which is a common tactic used in phishing emails to trick users into clicking on malicious links or providing personal information.\"\n}",
+      "seconds": 8.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "****SPAM(5.0)**** Pending Messages.",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a malicious link that appears to be for authenticating an account, but it is actually a phishing attempt to steal credentials.\"\n}",
+      "seconds": 6.7
+    },
+    {
+      "source": "Nazario",
+      "subject": "Personal Information Security Preference Update",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email requests immediate action to update security measures, which is a common tactic in phishing emails, and contains a suspicious link to a login page that may lead to credential theft.\"\n}",
+      "seconds": 8.5
+    },
+    {
+      "source": "Nazario",
+      "subject": "Re: WARNING",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a warning about an upcoming password expiration and includes a clickable link, which is a common tactic in phishing attempts to trick users into revealing their credentials.\"\n}",
+      "seconds": 6.1
+    },
+    {
+      "source": "Nazario",
+      "subject": "Your parcel has arrived",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to download an attachment and forward it to a DHL office, which is suspicious and indicative of a phishing attempt to obtain personal information.\"\n}",
+      "seconds": 7.4
+    },
+    {
+      "source": "Nazario",
+      "subject": "UPDATE",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a malicious link that appears to be for updating a web-mail account, but the URL leads to a fake website and is not from a trusted source.\"\n}",
+      "seconds": 8.2
+    },
+    {
+      "source": "Nazario",
+      "subject": "Suspension Notice",
+      "true": 1,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains urgent instructions to update an email account to avoid suspension, which is a common tactic used in phishing attempts to trick users into revealing sensitive information.\"\n}",
+      "seconds": 6.1
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[SM-DEVEL] SubFolders untranslated",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n\"label\": \"phishing\",\n\"reason\": \"The email does not appear to be legitimate and contains a request for help with a software issue, which could be a phishing attempt to gather personal information.\"\n}",
+      "seconds": 6.2
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[Python-3000] PEP 3102 question",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is discussing a technical question about Python syntax related to PEP 3102, which is a legitimate and informational topic within the Python community.\"\n}",
+      "seconds": 6.9
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[Perl Jobs] Small order processing job (telecommute), United States, WA, Spokane",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains suspicious links and requests for personal information, which are common indicators of a phishing attempt.\"\n}",
+      "seconds": 7.5
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-3000] Code freeze?",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a previous discussion about code freezes for Python-3000, and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 9.0
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [ILUG] linux laptop: T61p or Macbook Pro",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n\"label\": \"legitimate\",\n\"reason\": \"This email appears to be a legitimate response to a discussion about mac laptops, likely part of a tech forum or mailing list, and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 7.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] [FOMI]: Call for Participation",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is promoting a legitimate academic workshop and provides details about registration, accommodation, and further information. It does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 8.5
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[ spambayes-Bugs-1387699 ] train_on_filter=True needs the db to be\topened read/write",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to visit a SourceForge.net tracker page, which could be a phishing attempt to trick users into revealing sensitive information.\"\n}",
+      "seconds": 8.8
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-3000] [Python-Dev] Invitation to try out open source\tcode review tool",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email appears to be a response to a Python mailing list invitation, discussing the name of an open-source code review tool called Rietveld, and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 8.2
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-Dev] [Distutils] How we can get rid of eggs for 2.6\tand\tbeyond",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a phishing attempt by attempting to lure the recipient into clicking on a link or downloading an attachment, which is not present in the provided text.\"\n}",
+      "seconds": 8.8
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: Fwd: Re[2]: [ILUG] New ILUG commitee",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a forward of a message related to ILUG committee changes, but does not appear to be a legitimate communication from a known source. It lacks the typical security measures and verification steps one would expect in a legitimate communication.\"\n}",
+      "seconds": 10.6
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [opensuse] du -shx issue/question",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a technical question about the use of the '*' wildcard in the 'du -shx *' command, and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 8.7
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "New White Paper: Improve performance with business intelligence and data warehousing",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email contains information about a white paper on SQL Server 2005 performance and deployment, which is a legitimate business communication.\"\n}",
+      "seconds": 7.5
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: The jet set",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email content appears to be a conversation about films, specifically mentioning Colin Firth's role in 'Snakes on a Plane'. It does not contain any malicious, fraudulent, or credential-stealing elements.\"\n}",
+      "seconds": 10.8
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] CfP:  Dynamics of Knowledge and Belief",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a call for papers for a workshop on Knowledge Representation and AI, which is a legitimate academic communication.\"\n}",
+      "seconds": 6.9
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[clamav-virusdb] Update (daily: 5741)",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email contains information about ClamAV database updates and virus submissions from Virus Total, which is a legitimate service providing antivirus database updates and virus information.\"\n}",
+      "seconds": 10.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [opensuse]  Re: 3.5 GB of RAM, Rest Missing",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email content discusses technical details related to computer hardware and operating systems, which is consistent with legitimate technical communication.\"\n}",
+      "seconds": 8.0
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[PownceAPI] Re: URL Encoding Note Body",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request to provide personal information (email address) and appears to be from a legitimate source but is likely a phishing attempt to gather credentials.\"\n}",
+      "seconds": 8.9
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[Python-3000] Python source code on Bazaar vcs",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email appears to be promoting a Python version control system and does not contain any legitimate information related to Python development, which could be a tactic to lure recipients into clicking on a malicious link or attachment.\"\n}",
+      "seconds": 9.4
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "RIM notifies of 'critical' BlackBerry outage | CNET News.com Alert ",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a misleading subject line about a 'critical' BlackBerry outage and includes links to CNET News.com, which could be used to redirect users to malicious sites or steal credentials.\"\n}",
+      "seconds": 7.7
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-Dev] Trove classifiers",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a discussion about Trove classifiers in the Python-Dev mailing list and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 8.1
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "7 Deadly Sins",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and links that appear to be for updating details, which could be used to steal credentials or remove from a mailing list, indicating it is likely a phishing attempt.\"\n}",
+      "seconds": 7.1
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[perl #57676] [CAGE] Check for shared status of STM handle ",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"This email does not contain any malicious links or requests for personal information, but it is not a legitimate communication either. It appears to be a ticket request for a Perl issue, but the email does not come from a known or trusted source related to the ticket.\"\n}",
+      "seconds": 9.4
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] CFP: Constraints Journal Special Issue on Abstraction and Automation in Constraint Modelling",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email appears to be a legitimate academic communication regarding a call for papers for a special issue in a journal, with no indicators of malicious intent or credential-stealing.\"\n}",
+      "seconds": 8.7
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: i have a question about google earth",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email does not appear to be related to a legitimate inquiry about Google Earth and does not contain any information that would prompt a legitimate response.\"\n}",
+      "seconds": 5.9
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: NTL Digital TV quality (was Re: [ILUG] Broadband in Dublin)",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a previous message about NTL Digital TV quality and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 6.8
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: Bayes - Balance of spam",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email appears to be a phishing attempt, as it attempts to solicit further information or actions from the recipient, which is a common tactic in phishing emails.\"\n}",
+      "seconds": 8.6
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-Dev] svnmerge and added files",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a discussion about svnmerge.py and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 7.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[opensuse] Grub will not boot my 10.2",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email appears to be about a technical issue related to booting issues with Opensuse, but the content does not seem to be a legitimate request for help or information. It does not contain any clear request for credentials or malicious links, but the content is not clearly legitimate either, leading to the suspicion of being a phishing attempt.\"\n}",
+      "seconds": 11.0
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-3000] gettext",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is discussing technical details about the Python gettext module and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 7.9
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "svn commit: r584881 - in /spamassassin/rules/trunk/scores: 72_scores.cf scores",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"This email is related to a change in file naming within the Apache SpamAssassin project, which is a legitimate technical update.\"\n}",
+      "seconds": 6.2
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-Dev] Capsule Summary of Some\tPackaging/Deployment\tTechnology Concerns",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email discusses technical concerns related to Python packaging and deployment, which is a legitimate topic for the Python-Dev mailing list.\"\n}",
+      "seconds": 7.1
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: force postfix to look at hosts file first",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a previous query about configuring Postfix to look at the hosts file first, and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 8.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [spambayes-dev] Help: bsddb._db.DBAccessError: (13,\t'Permission denied -- put: attempt to modify a read-only tree')\t",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains technical details unrelated to a legitimate communication and does not appear to be from a known sender, raising suspicion of phishing.\"\n}",
+      "seconds": 8.4
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] Gatsby Unit Postdoctoral Positions - Machine Learning",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"This email is from a legitimate academic institution (University College London) inviting applications for postdoctoral research positions in machine learning. It does not contain any malicious or fraudulent content.\"\n}",
+      "seconds": 8.0
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [ie-rant] Re: Ageism in Action",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a link to a website that appears to be related to a Yahoo Group, but the content is unrelated and suspicious, potentially leading to a phishing attempt.\"\n}",
+      "seconds": 7.8
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-Dev] Code freeze?",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a Python development discussion thread and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 8.5
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[spambayes-dev] PING?",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a request for guidance on submitting a patch, which could be a phishing attempt to gather sensitive information from the recipient.\"\n}",
+      "seconds": 7.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] International Conference on Machine Learning (ICML) 2007 Call for Papers",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is promoting a legitimate academic conference and does not contain any indicators of phishing, fraud, or credential-stealing.\"\n}",
+      "seconds": 7.0
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [UAI] Determinism verses chance",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a seemingly legitimate subject line but the content is unrelated to the original message and appears to be a phishing attempt to gather personal information from the recipient.\"\n}",
+      "seconds": 7.7
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] CFP: AICS05",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a legitimate call for papers for a conference on Artificial Intelligence and Cognitive Science, and does not contain any indicators of phishing, fraud, or credential-stealing.\"\n}",
+      "seconds": 8.1
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[Spambayes-checkins] spambayes/spambayes CoreUI.py, NONE,\t1.1.2.1 Options.py, 1.141, 1.141.2.1",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains technical details related to a software update and does not appear to be a legitimate communication. It does not contain any information that would typically be found in a legitimate email, such as a sender's company name or a proper salutation.\"\n}",
+      "seconds": 10.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [opensuse] Helping test KDE4",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email is a response to a query about testing KDE4 and does not contain any malicious, fraudulent, or credential-stealing elements.\"\n}",
+      "seconds": 7.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [opensuse] turning off/on compiz fusion",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n\"label\": \"legitimate\",\n\"reason\": \"The email is a response to a previous discussion about the use of Compiz and Beryl on the opensuse mailing list, and does not contain any malicious, fraudulent, or credential-stealing content.\"\n}",
+      "seconds": 8.2
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Direct message from SpamExperts via web",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains instructions to follow a link for a Twitter account, which could be used to steal credentials or engage in malicious activities.\"\n}",
+      "seconds": 5.4
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] CFP:  FLAIRS 2005--Special Track on Uncertain Reasoning",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a deceptive subject line and URL, which is a common tactic in phishing attempts, and does not appear to be related to a legitimate academic conference call for papers.\"\n}",
+      "seconds": 8.1
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Today's Activity (Tuesday 4th March)",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a link to a message page that appears to be related to the email's content but is actually a phishing link, leading to a fake account page where users might be prompted to enter personal information.\"\n}",
+      "seconds": 8.6
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [UAI] Learning BN",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email appears to be a legitimate inquiry about Bayesian Network learning algorithms, with no indications of malicious intent or credential-stealing.\"\n}",
+      "seconds": 7.0
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "svn commit: r587441 - /spamassassin/trunk/rules/20_vbounce.cf",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email contains a modification to a spamassassin rule file, which could be part of a broader phishing or malware campaign targeting Apache's SVN commit logs.\"\n}",
+      "seconds": 8.8
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "[UAI] Lecture Notes to Share",
+      "true": 0,
+      "pred": 0,
+      "label": "legitimate",
+      "answer": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"The email appears to be from a legitimate academic source sharing lecture notes for a course on Bayesian Networks, and does not contain any malicious, fraudulent, or credential-stealing elements.\"\n}",
+      "seconds": 6.3
+    },
+    {
+      "source": "CEAS_08 legit",
+      "subject": "Re: [Python-3000] Reserve \"pragma\" keyword in Python 3.0?",
+      "true": 0,
+      "pred": 1,
+      "label": "phishing",
+      "answer": "{\n  \"label\": \"phishing\",\n  \"reason\": \"The email appears to be a phishing attempt related to a Python PEP, which is not a legitimate action and could be used to distribute malware or steal credentials.\"\n}",
+      "seconds": 7.7
+    }
+  ]
+}
