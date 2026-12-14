@@ -545,6 +545,25 @@ for sender, subject, body in examples:
 # check_email("Name <someone@example.com>", "Subject here", "Body text here")
 
 
+# ## 11. Save the trained models
+# The trained pipelines (vectorizer, scaler and classifier together) are saved with `joblib`, so they can score new emails later without retraining. Loading needs the same scikit-learn version (see `requirements.txt`) and the `clean` and `indicators` functions above to build the input columns.
+
+# In[25]:
+
+
+import joblib
+MODELS = Path("models"); MODELS.mkdir(exist_ok=True)
+joblib.dump(models["LogReg (TF-IDF + indicators)"], MODELS / "baseline_logreg_ceas.joblib", compress=3)
+joblib.dump(retrained, MODELS / "baseline_logreg_retrained.joblib", compress=3)
+for f in sorted(MODELS.glob("baseline_*.joblib")):
+    print(f"saved {f}  ({f.stat().st_size / 1e6:.1f} MB)")
+
+# Check: a reloaded model gives exactly the same answers as the one in memory.
+reloaded = joblib.load(MODELS / "baseline_logreg_retrained.joblib")
+assert (reloaded.predict_proba(X_test) == retrained.predict_proba(X_test)).all()
+print("reloaded model matches; to use it elsewhere:  model = joblib.load('models/baseline_logreg_retrained.joblib')")
+
+
 # ## AI use and ethics statement
 # - **AI assistance:** An LLM (Claude, by Anthropic) helped draft the threat hypotheses in section 4.1, the indicator rules and parts of this notebook's code and text. Every AI-suggested indicator was tested against the data in section 4.2 before being used, and all numbers in this notebook are produced by the code, not by the AI.
 # - **Data:** Both datasets are public research corpora. They contain real email addresses and message text; we use them only for research, do not attempt to contact anyone in them, and do not republish individual emails beyond short excerpts for analysis.

@@ -1,0 +1,30 @@
+{
+  "model": "distilbert-base-uncased",
+  "max_train": 30000,
+  "max_len": 256,
+  "epochs": 2,
+  "device": "cuda",
+  "smoke_test": false,
+  "pooled_split": {
+    "n": 16497,
+    "recall": 0.9928,
+    "accuracy": 0.9936,
+    "precision": 0.9949,
+    "f1": 0.9938,
+    "roc_auc": 0.9996,
+    "confusion_matrix": [
+      [
+        7875,
+        44
+      ],
+      [
+        62,
+        8516
+      ]
+    ]
+  },
+  "unseen_nazario": {
+    "n": 1563,
+    "recall": 0.6596
+  }
+}
