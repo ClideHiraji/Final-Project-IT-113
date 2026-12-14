@@ -31,6 +31,26 @@ Two more notebooks test whether the detector can catch phishing it has never see
 
 "Unseen Nazario" means the model is trained on the other five corpora and tested on all 1,563 Nazario phishing emails. Training on more varied data raised detection of unseen phishing from 18% to about 65%. The two DistilBERT runs differ by 4 points, so it is not clearly better than the extended Logistic Regression, which is 335 times smaller, trains on a laptop and can explain its decisions; it is the recommended model. Full numbers: `results/extended_metrics.json`, `results/distilbert_metrics.json` and `results/distilbert_metrics_30k.json`.
 
+## Local LLM comparison (Qwen 2.5 3B)
+
+`llm_experiment.py` tests a free LLM that runs on the laptop, with no training on our data. It reruns the two analysis prompts from the report's Appendix A, then asks the model to label 100 emails (50 Nazario phishing, 50 CEAS legitimate, seed 42) as phishing or legitimate.
+
+| Model | Accuracy | Precision | Recall | F1 | Time per email |
+|---|---|---|---|---|---|
+| Qwen 2.5 3B, zero-shot (100 emails) | 0.76 | 0.68 | 0.98 | 0.80 | 7.6 s (CPU) |
+
+It catches almost all phishing but flags 23 of the 50 legitimate emails, often ordinary mailing-list posts with links; the extended Logistic Regression flags about 1% in milliseconds. A general LLM suits analyst second opinions, not filtering. The sample is small, so treat the numbers as indicative.
+
+To rerun it, install [Ollama](https://ollama.com), then:
+
+```bash
+ollama pull qwen2.5:3b
+ollama serve                         # if Ollama is not already running
+python llm_experiment.py qwen2.5:3b  # 15-20 minutes on a laptop CPU
+```
+
+Prompts, raw answers, the model digest and timings go to `results/llm_outputs_qwen25_3b.json`; scores go to `results/llm_metrics_qwen25_3b.json`.
+
 ## Saved models
 
 The notebooks save their trained models so they can score new emails without retraining:
@@ -93,6 +113,7 @@ SHA-256 of the uncompressed CSVs: CEAS_08 `22375e7d5f5a8229dbe987914ee9b3705656c
 phishing_detection.ipynb   main analysis and baseline models
 extended_model.ipynb       six corpora, harder features, four algorithms
 distilbert_finetune.ipynb  fine-tuned DistilBERT (Colab GPU)
+llm_experiment.py          local LLM comparison (Qwen 2.5 3B via Ollama)
 data/                      datasets
 figures/                   generated charts
 results/                   generated metrics (JSON)
@@ -102,4 +123,4 @@ requirements.txt
 
 ## AI use
 
-An LLM (Claude) helped draft the threat hypotheses, indicator rules, code and text. Every indicator is validated against the data in the notebook, and every number comes from running the code. See the AI use and ethics statement at the end of the notebook.
+An LLM (Claude) helped draft the threat hypotheses, indicator rules, code and text. Every indicator is validated against the data in the notebook, and every number comes from running the code. See the AI use and ethics statement at the end of the notebook. Qwen 2.5 3B (run locally with Ollama) was used only for the independent comparison above.
