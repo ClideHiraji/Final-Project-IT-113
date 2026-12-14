@@ -1,0 +1,297 @@
+{
+  "corpora": {
+    "CEAS_08": {
+      "emails": 39154,
+      "malicious": 21842
+    },
+    "Enron": {
+      "emails": 29767,
+      "malicious": 13976
+    },
+    "Ling": {
+      "emails": 2859,
+      "malicious": 458
+    },
+    "Nazario": {
+      "emails": 1563,
+      "malicious": 1563
+    },
+    "Nigerian_Fraud": {
+      "emails": 3331,
+      "malicious": 3331
+    },
+    "SpamAssassin": {
+      "emails": 5807,
+      "malicious": 1716
+    }
+  },
+  "n_after_dedup": 82481,
+  "pooled_split": {
+    "Logistic Regression": {
+      "n": 16497,
+      "recall": 0.995,
+      "accuracy": 0.9924,
+      "precision": 0.9904,
+      "f1": 0.9927,
+      "roc_auc": 0.9995,
+      "confusion_matrix": [
+        [
+          7836,
+          83
+        ],
+        [
+          43,
+          8535
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "n": 16497,
+      "recall": 0.9953,
+      "accuracy": 0.9938,
+      "precision": 0.9928,
+      "f1": 0.9941,
+      "roc_auc": 0.9996,
+      "confusion_matrix": [
+        [
+          7857,
+          62
+        ],
+        [
+          40,
+          8538
+        ]
+      ]
+    },
+    "Naive Bayes": {
+      "n": 16497,
+      "recall": 0.964,
+      "accuracy": 0.9787,
+      "precision": 0.9949,
+      "f1": 0.9792,
+      "roc_auc": 0.999,
+      "confusion_matrix": [
+        [
+          7877,
+          42
+        ],
+        [
+          309,
+          8269
+        ]
+      ]
+    },
+    "Gradient boosting (features)": {
+      "n": 16497,
+      "recall": 0.8277,
+      "accuracy": 0.8657,
+      "precision": 0.906,
+      "f1": 0.8651,
+      "roc_auc": 0.9439,
+      "confusion_matrix": [
+        [
+          7182,
+          737
+        ],
+        [
+          1478,
+          7100
+        ]
+      ]
+    }
+  },
+  "pooled_recall_by_corpus": {
+    "Logistic Regression": {
+      "CEAS_08": 0.9989,
+      "Enron": 0.9921,
+      "SpamAssassin": 0.9883,
+      "Ling": 0.9783,
+      "Nigerian_Fraud": 0.997,
+      "Nazario": 0.9744
+    },
+    "Linear SVM": {
+      "CEAS_08": 0.9989,
+      "Enron": 0.9925,
+      "SpamAssassin": 0.9913,
+      "Ling": 0.9674,
+      "Nigerian_Fraud": 0.9955,
+      "Nazario": 0.984
+    },
+    "Naive Bayes": {
+      "CEAS_08": 0.9924,
+      "Enron": 0.9284,
+      "SpamAssassin": 0.9184,
+      "Ling": 0.8152,
+      "Nigerian_Fraud": 0.9925,
+      "Nazario": 0.9169
+    },
+    "Gradient boosting (features)": {
+      "CEAS_08": 0.9469,
+      "Enron": 0.6333,
+      "SpamAssassin": 0.723,
+      "Ling": 0.7935,
+      "Nigerian_Fraud": 0.9505,
+      "Nazario": 0.7636
+    }
+  },
+  "leave_one_source_out": {
+    "CEAS_08 | Logistic Regression": {
+      "n": 39154,
+      "recall": 0.8126,
+      "accuracy": 0.8494,
+      "precision": 0.9078,
+      "f1": 0.8575
+    },
+    "CEAS_08 | Linear SVM": {
+      "n": 39154,
+      "recall": 0.8165,
+      "accuracy": 0.8539,
+      "precision": 0.9124,
+      "f1": 0.8618
+    },
+    "CEAS_08 | Naive Bayes": {
+      "n": 39154,
+      "recall": 0.7952,
+      "accuracy": 0.8504,
+      "precision": 0.9262,
+      "f1": 0.8557
+    },
+    "CEAS_08 | Gradient boosting (features)": {
+      "n": 39154,
+      "recall": 0.452,
+      "accuracy": 0.5904,
+      "precision": 0.7081,
+      "f1": 0.5518
+    },
+    "Enron | Logistic Regression": {
+      "n": 29767,
+      "recall": 0.9116,
+      "accuracy": 0.8083,
+      "precision": 0.7402,
+      "f1": 0.817
+    },
+    "Enron | Linear SVM": {
+      "n": 29767,
+      "recall": 0.9202,
+      "accuracy": 0.8116,
+      "precision": 0.7411,
+      "f1": 0.821
+    },
+    "Enron | Naive Bayes": {
+      "n": 29767,
+      "recall": 0.5487,
+      "accuracy": 0.7706,
+      "precision": 0.9364,
+      "f1": 0.6919
+    },
+    "Enron | Gradient boosting (features)": {
+      "n": 29767,
+      "recall": 0.5469,
+      "accuracy": 0.6894,
+      "precision": 0.724,
+      "f1": 0.6231
+    },
+    "SpamAssassin | Logistic Regression": {
+      "n": 5807,
+      "recall": 0.8846,
+      "accuracy": 0.9167,
+      "precision": 0.8415,
+      "f1": 0.8625
+    },
+    "SpamAssassin | Linear SVM": {
+      "n": 5807,
+      "recall": 0.905,
+      "accuracy": 0.9185,
+      "precision": 0.8336,
+      "f1": 0.8678
+    },
+    "SpamAssassin | Naive Bayes": {
+      "n": 5807,
+      "recall": 0.8397,
+      "accuracy": 0.9309,
+      "precision": 0.9196,
+      "f1": 0.8779
+    },
+    "SpamAssassin | Gradient boosting (features)": {
+      "n": 5807,
+      "recall": 0.465,
+      "accuracy": 0.7317,
+      "precision": 0.5549,
+      "f1": 0.506
+    },
+    "Ling | Logistic Regression": {
+      "n": 2859,
+      "recall": 0.941,
+      "accuracy": 0.9304,
+      "precision": 0.7148,
+      "f1": 0.8124
+    },
+    "Ling | Linear SVM": {
+      "n": 2859,
+      "recall": 0.9323,
+      "accuracy": 0.9161,
+      "precision": 0.6714,
+      "f1": 0.7806
+    },
+    "Ling | Naive Bayes": {
+      "n": 2859,
+      "recall": 0.7467,
+      "accuracy": 0.9395,
+      "precision": 0.8571,
+      "f1": 0.7981
+    },
+    "Ling | Gradient boosting (features)": {
+      "n": 2859,
+      "recall": 0.8515,
+      "accuracy": 0.8965,
+      "precision": 0.6311,
+      "f1": 0.7249
+    },
+    "Nigerian_Fraud | Logistic Regression": {
+      "n": 3331,
+      "recall": 0.9895
+    },
+    "Nigerian_Fraud | Linear SVM": {
+      "n": 3331,
+      "recall": 0.9901
+    },
+    "Nigerian_Fraud | Naive Bayes": {
+      "n": 3331,
+      "recall": 0.9811
+    },
+    "Nigerian_Fraud | Gradient boosting (features)": {
+      "n": 3331,
+      "recall": 0.7721
+    },
+    "Nazario | Logistic Regression": {
+      "n": 1563,
+      "recall": 0.6488
+    },
+    "Nazario | Linear SVM": {
+      "n": 1563,
+      "recall": 0.6155
+    },
+    "Nazario | Naive Bayes": {
+      "n": 1563,
+      "recall": 0.2956
+    },
+    "Nazario | Gradient boosting (features)": {
+      "n": 1563,
+      "recall": 0.3551
+    }
+  },
+  "risk_levels_logreg": {
+    "high": {
+      "legitimate": 17,
+      "malicious": 8238
+    },
+    "medium": {
+      "legitimate": 66,
+      "malicious": 297
+    },
+    "low": {
+      "legitimate": 7836,
+      "malicious": 43
+    }
+  }
+}
